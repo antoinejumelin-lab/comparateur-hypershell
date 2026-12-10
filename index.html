@@ -81,9 +81,10 @@
 <body>
   <div class="wrap">
     <div class="langbar">
-      <button class="langbtn" id="btn-fr" onclick="setLang('fr')">Français</button>
-      <button class="langbtn" id="btn-en" onclick="setLang('en')">English</button>
-      <button class="langbtn" id="btn-de" onclick="setLang('de')">Deutsch</button>
+      <button class="langbtn" id="btn-fr" onclick="setLang('fr')">🇫🇷 Français</button>
+      <button class="langbtn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+      <button class="langbtn" id="btn-de" onclick="setLang('de')">🇩🇪 Deutsch</button>
+      <button class="langbtn" id="btn-ch" onclick="setLang('ch')">🇨🇭 Suisse</button>
     </div>
     <h1 id="title"></h1>
     <div class="tablescroll">
@@ -250,6 +251,11 @@ const DATA={
   }
 };
 
+DATA.ch=JSON.parse(JSON.stringify(DATA.fr));
+DATA.ch.promo="Promotion du 19/11 au 15/12/2026";
+DATA.ch.models[0].price="CHF 849.90";DATA.ch.models[0].old="CHF 999.90";DATA.ch.models[0].save="150.– de réduction";
+DATA.ch.models[1].price="CHF 1'199.90";DATA.ch.models[1].old="CHF 1'499.–";DATA.ch.models[1].save="299.10 de réduction";
+DATA.ch.models[2].price="CHF 1'699.90";DATA.ch.models[2].old="CHF 1'999.–";DATA.ch.models[2].save="299.10 de réduction";
 let LANG="fr";
 
 function cellVal(text,isMini,D){
@@ -266,6 +272,7 @@ function render(){
   document.getElementById("btn-fr").classList.toggle("active",LANG==="fr");
   document.getElementById("btn-en").classList.toggle("active",LANG==="en");
   document.getElementById("btn-de").classList.toggle("active",LANG==="de");
+  document.getElementById("btn-ch").classList.toggle("active",LANG==="ch");
   document.getElementById("title").textContent=D.title;
 
   // heads
